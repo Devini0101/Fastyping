@@ -3,7 +3,7 @@ require_once __DIR__ . "/../Models/User.php";
 
 class UserController{
     public function showLogin(){
-        require __DIR__ . "/../Views/login/login.php";
+        require __DIR__ . "/app/Views/login/login.php";
     }
 
     public function login(){
@@ -15,7 +15,7 @@ class UserController{
             if($user && password_verify($_POST["password"],$user["password"])){
                 session_start();
                 $_SESSION['user'] = $user['username'];
-                header("Location: /home");
+                header("Location: /app/Views/home/");
             }else{
                 $error = "Usuário ou senha incorretos.";
                 require __DIR__ . '/../Views/user/login.php';
@@ -27,7 +27,7 @@ class UserController{
         $userModel = new User;
         $userModel->create($_POST['username'],$_POST['firstname'],$_POST['email'],$_POST['password']);
         //route to
-        header("Location: /login");
+        header("Location: /app/Views/login/");
     }
 }
 ?>

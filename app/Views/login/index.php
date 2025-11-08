@@ -25,7 +25,8 @@
             <input type="text" name="password" pattern="^(?=(.*[A-Za-z]){3,})(?=(.*[0-9]){2,})(?=(.*[^A-Za-z0-9]){1,}).+$" placeholder="Senha" required>
         </div>
 
-        <button type="submit" class="form-submit">Enviar</button>
+        <button type="submit" class="form-submit">Entrar</button>
     </form>
+    <a href="/app/Views/register">Ainda não possui conta? Cadastre-se</a>
 </body>
 </html>
