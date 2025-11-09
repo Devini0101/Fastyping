@@ -1,3 +1,63 @@
+body{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+#form{
+    margin-top: 10vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transform: scale(1.2);
+}
+.div-form{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 15vw;
+}
+.input{
+    border: 2px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+}
+.input:focus , .valid {
+    border-color: #4CAF50;
+}
+.tooltip{
+    display: none;
+    background-color: rgb(248, 179, 179);
+    color: red;
+    font-size: 15px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    word-break:normal;
+    width: 15vw;
+    border-radius: 2px;
+    padding: 4px;
+    border: 1px solid rgb(224, 22, 22);
+}
+.input.invalid {
+    border-color: red;
+}
+.error-message {
+  font-size: 13px;
+  display: none;
+  color: #e53935;
+  font-weight: 300;
+  background: #ffe5e5;
+  border: 1px solid #e53935;
+  border-top: none;
+  padding: 8px;
+  border-radius: 6px;
+  width: 14vw;
+  max-height: 4vh;
+}
+.tooltip.visible{
+    display: block;
+}
+.error-message.visible { display:block; }
 .label {
   height: 20px;
   opacity: 0;
@@ -13,13 +73,14 @@
   font-weight: 10px;
   font-size:medium;
 }
-.button-submit{
+#submitBtn{
     margin-top: 8px;
     border-radius: 5px;
     background-color: rgb(41, 203, 41);
     color: white;
 }
-.button-submit:hover{
+#submitBtn:hover{
+    cursor: pointer;
     transform: scale(1.1);
     transition: ease-in-out 0.3s;
     color: white;

@@ -9,10 +9,15 @@ class User{
         $this->conn = Database::getConnection();
     }
 
-    public function create($username,$firstname,$email,$password){
-        $stmt = $this->conn->prepare("INSERT INTO users (username,firstname,email,password) VALUES (?, ?, ?, ?)");
-        $stmt->bind_param("ssss", $username,$firstname,$email,password_hash($password, PASSWORD_BCRYPT));
-        return $stmt->execute();
+    public function create($username,$name,$email,$password){
+        $query = "INSERT INTO users (username,name,email,password) VALUES (:username, :name, :email, :password)";
+        $stmt = $this->conn->prepare($query);
+        return $stmt->execute([
+            ':username' => $username,
+            ':name' => $name,
+            ':email' => $email,
+            ':password' => $password
+        ]);
     }
 
     public function findByUsername($username){
