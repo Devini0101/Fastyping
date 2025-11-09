@@ -1,0 +1,26 @@
+.label {
+  height: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(5px);
+  transition: all 0.3s ease-in-out;
+}
+.div-form:hover .label,
+.div-form:focus-within .label {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  font-weight: 10px;
+  font-size:medium;
+}
+.button-submit{
+    margin-top: 8px;
+    border-radius: 5px;
+    background-color: rgb(41, 203, 41);
+    color: white;
+}
+.button-submit:hover{
+    transform: scale(1.1);
+    transition: ease-in-out 0.3s;
+    color: white;
+}
