@@ -9,9 +9,9 @@ class User{
         $this->conn = Database::getConnection();
     }
 
-    public function create($username,$firstname,$email,$password){
-        $stmt = $this->conn->prepare("INSERT INTO users (username,firstname,email,password) VALUES (?, ?, ?, ?)");
-        $stmt->bind_param("ssss", $username,$firstname,$email,password_hash($password, PASSWORD_BCRYPT));
+    public function create($username,$name,$email,$password){
+        $stmt = $this->conn->prepare("INSERT INTO users (username,name,email,password) VALUES (?, ?, ?, ?)");
+        $stmt->bind_param("ssss", $username,$name,$email,password_hash($password, PASSWORD_BCRYPT));
         return $stmt->execute();
     }
 
