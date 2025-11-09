@@ -1,11 +1,14 @@
+# public/.htaccess
 <IfModule mod_rewrite.c>
     RewriteEngine On
+
+    # Garante que a base é o root do domínio
     RewriteBase /
 
-    # Se o arquivo ou diretório existir, serve ele normalmente
+    # Se o arquivo ou diretório não existir, redireciona para index.php
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
 
-    # Caso contrário, envia tudo para o index.php
+    # Envia tudo para o roteador principal
     RewriteRule ^ index.php [L]
 </IfModule>

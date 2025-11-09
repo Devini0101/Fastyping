@@ -13,7 +13,7 @@
         <p style="color:red;"><?= htmlspecialchars($error) ?></p>
     <?php endif; ?>
 
-    <form method="POST" action="/login">
+    <form method="POST" action="/app/Controllers/UserController.php">
         <div class="form-div">
             <label for="username" class="label">Entre com seu user:</label>
             <input type="text" name="username" placeholder="Usuário" min="4" max="12" required>
