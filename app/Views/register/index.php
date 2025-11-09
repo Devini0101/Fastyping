@@ -12,9 +12,11 @@
 <body>
     <h1>Realize seu Login no Fastyping</h1>
     <!-- se tiver erro no form vai ser logado aq -->
-    <?php if (isset($error)): ?>
-        <p style="color:red;"><?= htmlspecialchars($error) ?></p>
+    <?php if (isset($_SESSION['error'])): ?>
+    <p class="error-message"><?= htmlspecialchars($_SESSION['error']); ?></p>
+    <?php unset($_SESSION['error']); ?>
     <?php endif; ?>
+
     <div class="conteiner">
         <form method="POST" novalidate action="/app/Controllers/RegisterController.php" id="form">
             <span class="tooltip" id="tooltip">
@@ -24,9 +26,6 @@
             <div class="div-form">
                 <label for="username" class="label">Entre com seu usuario:</label>
                 <input type="text" name="username" id="username" placeholder="Usuário" min="4" max="12"  class="input" required>
-                <span class="error-message" id="userError">
-                   Esse usuário já está existe !
-               </span>
             </div>
 
             <div class="div-form">
