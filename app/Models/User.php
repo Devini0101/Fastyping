@@ -10,14 +10,9 @@ class User{
     }
 
     public function create($username,$name,$email,$password){
-        $query = "INSERT INTO users (username,name,email,password) VALUES (:username, :name, :email, :password)";
-        $stmt = $this->conn->prepare($query);
-        return $stmt->execute([
-            ':username' => $username,
-            ':name' => $name,
-            ':email' => $email,
-            ':password' => $password
-        ]);
+        $stmt = $this->conn->prepare("INSERT INTO users (username,name,email,password) VALUES (?, ?, ?, ?)");
+        $stmt->bind_param("ssss", $username,$name,$email,$password);
+        return $stmt->execute();
     }
 
     public function findByUsername($username){
@@ -26,4 +21,11 @@ class User{
         $stmt->execute();
         return $stmt->get_result()->fetch_assoc();
     }
+    public function findByUsernameOrEmail($username, $email) {
+        $stmt = $this->conn->prepare("SELECT * FROM users WHERE username = ? OR email = ? LIMIT 1");
+        $stmt->bind_param("ss",$username,$email);
+        $stmt->execute();
+        return $stmt->get_result()->fetch_assoc();
+    }
+
 }

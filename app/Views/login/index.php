@@ -9,12 +9,14 @@
 <body>
     <h1>Realize seu Login no Fastyping</h1>
     <!-- se tiver erro no form vai ser logado aq -->
-    <?php if (isset($_SESSION['error'])): ?>
-    <p class="error-message"><?= htmlspecialchars($_SESSION['error']); ?></p>
-    <?php unset($_SESSION['error']); ?>
-    <?php endif; ?>
     <div class="conteiner">
         <form method="POST" id="form" novalidate action="/app/Controllers/LoginController.php?a=login">
+        <?php
+            session_start();
+                if (isset($_SESSION['error'])) {
+                echo "<p style='color:red;font-weight:bold;'>{$_SESSION['error']}</p>";
+                unset($_SESSION['error']);
+            } ?>
             <div class="div-form">
                 <label for="username" class="label">Entre com seu Usuário:</label>
                 <input type="text" name="username" id="username" class="input" placeholder="Usuário" min="2" max="15" required>

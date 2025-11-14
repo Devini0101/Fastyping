@@ -85,7 +85,5 @@ email.addEventListener('input', validateEmail);
         tooltip.classList.add('visible');
         return;
     }
-    // se valid, o formulário será submetido normalmente
-    alert("form submitted sucessfully");
   });
 })();

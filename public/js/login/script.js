@@ -50,8 +50,6 @@ form.addEventListener('submit',(e) =>{
     if(!isPasswordvalid || !isUservalid ){
         e.preventDefault();
         return;
-    }else{
-        alert('sucessfully logged in')
     }
 
 });

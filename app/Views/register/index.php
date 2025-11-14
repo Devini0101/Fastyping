@@ -10,15 +10,17 @@
     <link rel="stylesheet" href="/public/css/register/style.css">
 </head>
 <body>
-    <h1>Realize seu Login no Fastyping</h1>
-    <!-- se tiver erro no form vai ser logado aq -->
-    <?php if (isset($_SESSION['error'])): ?>
-    <p class="error-message"><?= htmlspecialchars($_SESSION['error']); ?></p>
-    <?php unset($_SESSION['error']); ?>
-    <?php endif; ?>
+    <h1>Realize seu Cadastro no Fastyping</h1>
 
     <div class="conteiner">
         <form method="POST" novalidate action="/app/Controllers/RegisterController.php" id="form">
+            <!-- se tiver erro no form vai ser logado aq -->
+            <?php
+            session_start();
+                if (isset($_SESSION['error'])) {
+                echo "<p style='color:red;font-weight:bold;'>{$_SESSION['error']}</p>";
+                unset($_SESSION['error']);
+            } ?>
             <span class="tooltip" id="tooltip">
                 Preencha os campos corretamente para podermos continuar !!
             </span>
