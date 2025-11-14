@@ -18,6 +18,14 @@ class RegisterController{
         $username = htmlspecialchars(trim($_POST["username"]), ENT_QUOTES, 'UTF-8');
         $firstname = htmlspecialchars(trim($_POST["name"]), ENT_QUOTES, 'UTF-8');
         $email = filter_var(trim($_POST["email"]), FILTER_SANITIZE_EMAIL);
+
+        $existingUser = $userModel->findByUsernameOrEmail($username, $email);
+        if ($existingUser) {
+            $_SESSION['error'] = "Usuário ou e-mail já cadastrados!";
+            header("Location: /app/Views/register");
+            exit;
+        }
+
         $password = $_POST["password"];
 
         if ($userModel->findByUsername($username)) {
@@ -36,6 +44,13 @@ class RegisterController{
 
         if($created){
             $_SESSION["user"] = $username;
+
+            $_SESSION['user'] = [
+            'username' => $username,
+            'guild_score' => $user['guild_score'] ?? 0,
+            'global_score' => $user['global_score'] ?? 0
+        ];
+
             header("Location: /app/Views/home");
         }else{
             $_SESSION["error"] = "Erro ao criar usuário";

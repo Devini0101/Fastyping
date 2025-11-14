@@ -1,0 +1,74 @@
+body{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+#form{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-top: 15vh;
+    align-items: center;
+}
+.div-form{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 15vw;
+}
+.input{
+    border: 2px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+}
+.label {
+  height: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(5px);
+  transition: all 0.3s ease-in-out;
+}
+.div-form:hover .label,
+.div-form:focus-within .label {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  font-weight: 10px;
+  font-size:medium;
+}
+#submitBtn{
+    margin-top: 8px;
+    border-radius: 5px;
+    background-color: rgb(41, 203, 41);
+    color: white;
+}
+#submitBtn:hover{
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: ease-in-out 0.3s;
+    color: white;
+}
+.span-eror{
+    display: none;
+    color: red;
+    border-radius: 5px;
+    background-color: rgb(238, 164, 164);
+    width: 14vw;
+    height: 4vh;
+    font-size: 15px;
+    border: 1px solid red;
+    padding: 5px;
+    padding-top: 2px;
+    padding-bottom: 7px;
+}
+.visible{
+    display: block;
+}
+
+.valid{
+    border: 1px solid green;
+}
+.invalid{
+    border: 1px solid red;
+}

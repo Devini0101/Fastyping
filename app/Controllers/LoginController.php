@@ -3,7 +3,8 @@ require_once __DIR__ . "/../Models/User.php";
 
 $controller = new LoginController;
 $action = $_GET['a'] ?? null;
-if($_SERVER['REQUEST_METHOD'] === 'POST' && $action = 'login') {
+
+if($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'login') {
     $controller->login();
 }elseif($action === 'logout'){
     $controller->logout();
@@ -23,12 +24,13 @@ class LoginController{
         $password = $_POST["password"] ?? '';
         $user = $userModel->findByUsername($username);
 
-        if(!$user || !(password_verify($password, $user['password'])) ){
+        if(!$user || !(password_verify($password,$user['password'])) ){
             $_SESSION['error'] = "Usuário ou senha incorretos";
             header("Location: /app/Views/login");
             exit;
         }
-        $_SESSION['user'] = [
+
+         $_SESSION['user'] = [
             'id' => $user['id'],
             'username' => $user['username'],
             'guild' => $user['guild'],
