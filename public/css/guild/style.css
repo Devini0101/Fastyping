@@ -1,0 +1,108 @@
+.side-nav{
+    background-color: rgb(102, 102, 105);
+    float: left;
+    display: flex;
+    flex-direction: column;
+    width: 5vw;
+    height: 100vh;
+    gap: 1vh;
+    margin-right: 1vw;
+}
+.nav-item{
+    margin-top: 5vh;
+    padding-left: 1vw;
+    text-decoration: none;
+    color: black;
+    width: 4vw;
+    height: 6vh;
+    display: flex;
+    transition: ease-in 0.3s;
+}
+.nav-item:hover{
+    background-color: rgb(69, 35, 194);
+}
+.actual-page{
+    background-color: rgb(82, 43, 223);
+}
+.img{
+    margin-top: 0.5vh;
+    margin-left: 0.5vw;
+    width: 2vw;
+    height: 2vw;
+}
+.nav-item:hover > img{
+    transform: scale(1.1);
+}
+
+.search-bar{
+    background-color: gray;
+}
+.search{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 4vh;
+    gap: 5vw;
+}
+.form-input{
+    border-radius: 4px;
+}
+.fab-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 999;
+    width: 30px;
+    border-radius: 50%;
+}
+.fab {
+    width: 70px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #007bff;
+    color: white;
+    font-size: 30px;
+    text-align: center;
+    line-height: 55px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: ease-in 0.3s;
+}
+.fab:hover{
+    transform: scale(1.1);
+}
+.guild_container{
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    width: 90vw;
+    height: 70vh;
+}
+.create_form,.form-item{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+.round{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 15vw;
+    height: 35vh;
+    background-color: red;
+    border-radius: 10px;
+}
+.active{
+    display: flex;
+}
+.inactive{
+    display: none;
+}
+.submitbtn{
+    margin-top: 20px;
+}
