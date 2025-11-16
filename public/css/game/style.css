@@ -1,0 +1,23 @@
+#display{
+    display: flex;
+    gap: 10px;
+}
+.current-word{
+    background-color: yellow; /* Palavra que o usuário deve digitar */
+}
+.correct{
+    color: green; /* Palavra que foi acertada */
+}
+.error{
+    border-color: red; /* Borda vermelha se o caractere estiver errado */
+}
+.cursor {
+    border-left: 2px solid black; /* Simula o cursor piscando */
+    animation: blink 1s step-end infinite;
+}
+
+/* Garante que o cursor apareça mesmo que o caractere seja o espaço */
+.word .cursor:last-child {
+    border-right: none;
+    border-left: 2px solid black;
+}
