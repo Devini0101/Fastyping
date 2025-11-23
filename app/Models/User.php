@@ -28,4 +28,10 @@ class User{
         return $stmt->get_result()->fetch_assoc();
     }
 
+    public function updateUserGuild($guild_id,$id){
+        $stmt = $this->conn->prepare('UPDATE users SET guild_id = ? WHERE id = ?');
+        $stmt->bind_param("ss",$guild_id,$id);
+        return $stmt->execute();
+    }
+
 }

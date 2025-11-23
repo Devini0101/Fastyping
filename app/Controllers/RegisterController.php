@@ -44,11 +44,15 @@ class RegisterController{
 
         if($created){
             $_SESSION["user"] = $username;
-
+            $userinfo = $userModel->findByUsername($username);
+            var_dump($userinfo['id']);
+            die();
             $_SESSION['user'] = [
+            'id' => $userinfo['id'],
             'username' => $username,
             'guild_score' => $user['guild_score'] ?? 0,
-            'global_score' => $user['global_score'] ?? 0
+            'global_score' => $user['global_score'] ?? 0,
+            'guild' => $user['guild'] ?? NULL
         ];
 
             header("Location: /app/Views/home");
