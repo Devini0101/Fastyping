@@ -70,6 +70,7 @@ document.addEventListener('keydown',(e)=>{
     const currentWordTarget = words[currentWordIndex];
     const currentCharTarget = currentWordTarget[currentCharIndex];
     const char = document.getElementById(`char-${currentWordIndex}-${currentCharIndex}`);
+    const lastChar = document.getElementById(`char-${currentWordIndex}-${currentCharIndex-1}`)
 
     const excludedKeys = [
         'Shift', 'Control', 'Alt', 'Meta', 'CapsLock',
@@ -114,6 +115,9 @@ document.addEventListener('keydown',(e)=>{
         //correção ou seja backspace
         if(pressedKey === 'Backspace'){
             if(currentCharIndex > 0){
+                if(lastChar.classList.contains('correct')){
+                    return;
+                }
                 currentCharIndex--;
                 const charToFix = document.getElementById(`char-${currentWordIndex}-${currentCharIndex}`);
                 charToFix.classList.remove('correct','error', 'incorrect');
