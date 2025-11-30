@@ -1,3 +1,5 @@
+/* @import "tailwindcss"; */
+
 #display{
     display: flex;
     gap: 10px;
@@ -9,7 +11,8 @@
     color: green; /* Palavra que foi acertada */
 }
 .error{
-    border-color: red; /* Borda vermelha se o caractere estiver errado */
+    /* border-color: red;  */
+    color: red;/* Borda vermelha se o caractere estiver errado */
 }
 .cursor {
     border-left: 2px solid black; /* Simula o cursor piscando */
