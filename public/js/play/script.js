@@ -58,6 +58,18 @@ function updateTimer(){
     }
 }
 
+function IncorrectChar(wordIndex) {
+    const wordLength = words[wordIndex].length;
+
+    for (let i = 0; i < wordLength; i++) {
+        const charElement = document.getElementById(`char-${wordIndex}-${i}`);
+
+        if (charElement && charElement.classList.contains('error')) {
+            return true;
+        }
+    }
+    return false;
+}
 /* Função de leitura via keydown por caracter */
 document.addEventListener('keydown',(e)=>{
     if(remainingTime<=0) return;
@@ -90,9 +102,13 @@ document.addEventListener('keydown',(e)=>{
         console.log(char);
         //atualizar palavra se a tecla for espaço, avançar indx e zerar o char e aumentar a pontuação e marcar como correta a palra anterior
         if(pressedKey === ' ' || pressedKey === 32){
+            if (IncorrectChar(currentWordIndex)) {
+                return;
+            };
             e.preventDefault();
             console.log(currentCharIndex);
             console.log(currentWordTarget);
+            
             if(currentCharIndex === currentWordTarget.length){
                 const wordCorrected  = document.getElementById(`word-${currentWordIndex}`);
                 wordCorrected.classList.add('correct');
