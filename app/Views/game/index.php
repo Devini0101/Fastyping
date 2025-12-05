@@ -5,7 +5,7 @@ requireLogin();
 $user = $_SESSION['user'];
 
 $game = new Game();
-$selectWords = $game->loadRandomWords(10);
+$selectWords = $game->loadRandomWords();
 $selectWordsjson = json_encode($selectWords);
 ?>
 <!DOCTYPE html>
