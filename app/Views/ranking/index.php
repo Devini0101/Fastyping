@@ -25,7 +25,7 @@ error_log("Erro ao buscar ranking de guildas: " . $e->getMessage());
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/public/css/reset.css">
-    <link rel="stylesheet" href="/public/css/guild/style.css">
+    <link rel="stylesheet" href="/public/css/ranking/style.css">
     <title>Global Ranking</title>
 </head>
 <body>
