@@ -1,5 +1,5 @@
 body{
-    background-color: rgb(71, 68, 68);
+    background-color: rgb(5, 118, 163);
 }
 .side-nav{
     background-color: rgb(102, 102, 105);
@@ -63,4 +63,8 @@ body{
 .light-text{
     color: white;
     font-size: large;
+}
+
+span {
+    font-family: monospace;
 }

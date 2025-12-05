@@ -10,9 +10,8 @@
     <link rel="stylesheet" href="/public/css/register/style.css">
 </head>
 <body>
-    <h1>Realize seu Cadastro no Fastyping</h1>
-
     <div class="conteiner">
+        <h1>Cadastro</h1>
         <form method="POST" novalidate action="/app/Controllers/RegisterController.php" id="form">
             <!-- se tiver erro no form vai ser logado aq -->
             <?php
@@ -31,7 +30,7 @@
             </div>
 
             <div class="div-form">
-                <label for="name" class="label">Entre com seu primeiro nome:</label>
+                <label for="name" class="label">Primeiro nome:</label>
                 <input type="text" name="name" id="name" placeholder="Nome" min="3" max="25"  class="input" required>
             </div>
 
@@ -53,7 +52,7 @@
             </div>
 
             <div class="div-form">
-                <label for="confirmPassword" class="label">Entre com sua senha novamente:</label>
+                <label for="confirmPassword" class="label">Confirme sua senha:</label>
                 <input type="password" id="confirmPassword" name="confirm_password" class="input" placeholder="Confirmação de Senha" required>
                 <span class="error-message" id="passwordConfirmError">
                    As senhas não estão idênticas

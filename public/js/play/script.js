@@ -117,7 +117,7 @@ document.addEventListener('keydown',(e)=>{
                 currentCharIndex--;
 
                 const charToFix = document.getElementById(`char-${currentWordIndex}-${currentCharIndex}`);
-                charToFix.classList.remove('correct','incorrect');
+                charToFix.classList.remove('correct','error');
                 updateCursor($currentWordIndex, currentCharIndex);
             }
             return;
@@ -127,11 +127,11 @@ document.addEventListener('keydown',(e)=>{
         if(currentCharIndex < currentWordTarget.length ){
 
             if(pressedKey === currentCharTarget){
-                char.classList.remove('incorrect')
+                char.classList.remove('error')
                 char.classList.add('correct');
             }else{
                 char.classList.remove('correct');
-                char.classList.add('incorrect');
+                char.classList.add('error');
             }
             console.log('entrou na verificação');
             currentCharIndex++;

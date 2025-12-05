@@ -7,9 +7,9 @@
     <link rel="stylesheet" href="/public/css/login/style.css">
 </head>
 <body>
-    <h1>Realize seu Login no Fastyping</h1>
     <!-- se tiver erro no form vai ser logado aq -->
     <div class="conteiner">
+        <h1>Login</h1>
         <form method="POST" id="form" novalidate action="/app/Controllers/LoginController.php?a=login">
         <?php
             session_start();
@@ -35,7 +35,7 @@
 
             <button type="submit" id="submitBtn" class="form-submit">Entrar</button>
         </form>
-        <a href="/app/Views/register">Ainda não possui conta? Cadastre-se</a>
+        <a href="/app/Views/register" class="link">Ainda não possui conta? Cadastre-se</a>
     </div>
 <script src="/public/js/login/script.js"></script>
 </body>

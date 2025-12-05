@@ -9,7 +9,8 @@
     color: green; /* Palavra que foi acertada */
 }
 .error{
-    border-color: red; /* Borda vermelha se o caractere estiver errado */
+    border-color: red;
+    color: red; /* Borda vermelha se o caractere estiver errado */
 }
 .cursor {
     border-left: 2px solid black; /* Simula o cursor piscando */
@@ -20,4 +21,8 @@
 .word .cursor:last-child {
     border-right: none;
     border-left: 2px solid black;
+}
+
+span {
+    font-family: monospace;
 }
