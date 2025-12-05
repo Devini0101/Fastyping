@@ -1,0 +1,128 @@
+.side-nav{
+    background-color: rgb(102, 102, 105);
+    float: left;
+    display: flex;
+    flex-direction: column;
+    width: 5vw;
+    height: 100vh;
+    gap: 1vh;
+    margin-right: 1vw;
+}
+.nav-item{
+    margin-top: 5vh;
+    padding-left: 1vw;
+    text-decoration: none;
+    color: black;
+    width: 4vw;
+    height: 6vh;
+    display: flex;
+    transition: ease-in 0.3s;
+}
+.nav-item:hover{
+    background-color: rgb(69, 35, 194);
+}
+.actual-page{
+    background-color: rgb(82, 43, 223);
+}
+.img{
+    margin-top: 0.5vh;
+    margin-left: 0.5vw;
+    width: 2vw;
+    height: 2vw;
+}
+.nav-item:hover > img{
+    transform: scale(1.1);
+}
+body{
+    background-color: rgb(156, 156, 156);
+}
+.guild-header{
+    display: flex;
+    align-items: center;
+    text-align: center;
+    width: 91vw;
+    gap: 60vw;
+    padding: 1vw;
+    background-color: rgb(69, 67, 67);
+    margin-bottom: 1vh;
+}
+.guild-container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 93vw;
+    border-radius: 8px;
+    background-color: rgb(69, 67, 67);
+    height: 92vh;
+}
+.guild-info{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 25vw;
+    width: 93vw;
+    height: 3vh;
+    border-bottom-left-radius: 5px;
+    background-color:rgb(100, 100, 100) ;
+    margin-bottom: 10px;
+}
+
+.white-font{
+    color: #FFF;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+.guild-members{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 3px;
+    width: 90vw;
+    height: 80vh;
+    border-radius: 8px;
+    background-color: rgb(100, 100, 100);
+}
+.members{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    width: 70vw;
+    height: 70vh;
+    margin-top: 2vw;
+    border-radius: 8px;
+    background-color: rgb(100, 100, 100);
+}
+.memberInfo{
+    display: flex;
+    width: 75vw;
+    height: 2.5vh;
+    justify-content: space-around;
+    align-items: center;
+    background-color: rgb(119, 119, 119);
+    border-radius: 4px;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 2px;
+}
+.membersTableHeader{
+    background-color: rgb(122, 122, 122);
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    padding-left: 1.5vw;
+    margin-bottom: 1vh;
+    border-radius: 3px;
+    border: 2px solid #5e5e5e;
+    width: 73.5vw;
+}
+.error-div{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 90vw;
+    height: 20vh;
+}

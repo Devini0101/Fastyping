@@ -6,9 +6,12 @@ $conn = Database::getConnection();
 $sql = "CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(12) NOT NULL,
-    name VARCHAR (50) NOT NULL,
+    name VARCHAR (25) NOT NULL,
     email VARCHAR(100) NOT NULL UNIQUE,
-    password VARCHAR(50) NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    guild_id INTEGER,
+    score FLOAT DEFAULT 0,
+    guild_score FLOAT DEFAULT 0, 
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );";
 
