@@ -1,6 +1,14 @@
 <?php
 require_once __DIR__ . "/../Models/User.php";
 
+$action = $_GET['a'] ?? null;
+$controller = new userController;
+if($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'create'){
+    $controller->login();
+}else{
+    $controller->RankUsers();
+}
+
 class UserController{
 
     public function __construct() {
