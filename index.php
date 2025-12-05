@@ -7,6 +7,6 @@
 </head>
 <body>
     <h1>Bem vindo ao Fastyping, pronto para a competição?</h1>
-    <a href="http://fastyping.com/app/Views/login/"> Faça seu login</a>
+    <a href="http://localhost/app/Views/login/"> Faça seu login</a>
 </body>
 </html>

@@ -28,4 +28,17 @@ class User{
         return $stmt->get_result()->fetch_assoc();
     }
 
+     public function FetchAll(){
+        $query = "SELECT * from users ORDER BY score DESC";
+
+        $stmt = $this->conn->prepare($query);
+        if ($stmt->execute()){
+            $result = $stmt->get_result();
+            if ($result->num_rows > 0) {
+                return $result->Fetch_all(MYSQLI_ASSOC);
+            }
+        }
+        return [];
+    }
+
 }
