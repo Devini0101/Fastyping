@@ -88,7 +88,7 @@ document.addEventListener('keydown',(e)=>{
         console.log(currentCharTarget);
         console.log(char);
         //atualizar palavra se a tecla for espaço, avançar indx e zerar o char e aumentar a pontuação e marcar como correta a palra anterior
-        if(pressedKey === ' ' || pressedKey === 32){
+        if(pressedKey === ' ' || pressedKey.code === 32){
             e.preventDefault();
             console.log(currentCharIndex);
             console.log(currentWordTarget);
@@ -133,11 +133,8 @@ document.addEventListener('keydown',(e)=>{
                 char.classList.remove('correct');
                 char.classList.add('incorrect');
             }
-            console.log('entrou na verificação');
             currentCharIndex++;
-            console.log(currentCharIndex);
             updateCursor(currentWordIndex,currentCharIndex);
-            console.log(updateCursor(currentWordIndex,currentCharIndex));
         }
 });
 
