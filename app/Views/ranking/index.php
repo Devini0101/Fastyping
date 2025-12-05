@@ -30,24 +30,14 @@ error_log("Erro ao buscar ranking de guildas: " . $e->getMessage());
 </head>
 <body>
     <navbar class="side-nav">
-        <a href="http://localhost/app/Views/home" class="nav-item"><img class="img" style="transform:scale(1.6);" src="/public/img/navbar/homesecondary.png" alt="Home" srcset=""></a>
-        <a href="http://localhost/app/Views/play" class="nav-item"><img class="img" src="/public/img/navbar/play.png" alt="Play" srcset=""></a>
-        <a href="http://localhost/app/Controllers/UserController.php?a=RankUsers" class="nav-item"><img class="img" src="/public/img/navbar/global.png" alt="Global" srcset=""></a>
-        <a href="http://localhost/app/Controllers/GuildController.php?guild_name=&guild_id=" class="nav-item  actual-page"><img class="img" src="/public/img/navbar/guild.png" alt="Guild" srcset=""></a>
-        <a href="#" class="nav-item"><img class="img" src="/public/img/navbar/config.png" alt="Config" srcset=""></a>
+        <a href="http://fastyping.com/app/Views/home" class="nav-item"><img class="img" style="transform:scale(1.6);" src="/public/img/navbar/homesecondary.png" alt="Home" srcset=""></a>
+        <a href="http://fastyping.com/app/Views/play" class="nav-item"><img class="img" src="/public/img/navbar/play.png" alt="Play" srcset=""></a>
+        <a href="http://fastyping.com/app/Controllers/UserController.php?a=RankUsers" class="nav-item   actual-page"><img class="img" src="/public/img/navbar/global.png" alt="Global" srcset=""></a>
+        <a href="http://fastyping.com/app/Controllers/GuildController.php?guild_name=&guild_id=" class="nav-item"><img class="img" src="/public/img/navbar/guild.png" alt="Guild" srcset=""></a>
+        <a href="http://fastyping.com/app/Views/config" class="nav-item"><img class="img" src="/public/img/navbar/config.png" alt="Config" srcset=""></a>
         <a href="/app/Controllers/LoginController.php?a=logout" class="nav-item"><img class="img" src="/public/img/navbar/logout.png" alt="Logout" srcset=""></a>
     </navbar>
 
-    <div class="search-bar">
-        <form class="search" method="GET" action="/app/Controllers/GuildController.php?a=search">
-            <div>Buscar por:</div>
-            <div>
-                <label for="username">Username</label>
-                <input type="text" class="form-input" placeholder="Nome" name="username">
-            </div>
-            <button type="submit">Procurar user</button>
-        </form>
-    </div>
     <?php if( isset($data) && empty($data)):?>
         <p>Nenhum user foi encontrada!</p> 
     <?php elseif( isset($data) && !empty($data)):?>  

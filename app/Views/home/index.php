@@ -16,7 +16,7 @@ $user = $_SESSION['user'];
     <navbar class="side-nav">
         <a href="http://fastyping.com/app/Views/home" class="nav-item actual-page"><img class="img" style="transform:scale(1.6);" src="/public/img/navbar/homesecondary.png" alt="Home" srcset=""></a>
         <a href="http://fastyping.com/app/Views/play" class="nav-item"><img class="img" src="/public/img/navbar/play.png" alt="Play" srcset=""></a>
-        <a href="#" class="nav-item"><img class="img" src="/public/img/navbar/global.png" alt="Global" srcset=""></a>
+         <a href="http://fastyping.com/app/Controllers/UserController.php?a=RankUsers" class="nav-item"><img class="img" src="/public/img/navbar/global.png" alt="Global" srcset=""></a>
         <?php
             if(isset($user['guild']) && $user['guild'] !== NULL){
                 echo '<a href="http://fastyping.com/app/Controllers/GuildController.php?a=home&guild_id='. $user['guild'] .'" class="nav-item"  actual-page"><img class="img" src="/public/img/navbar/guild.png" alt="Guild" srcset=""></a>';
