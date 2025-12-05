@@ -102,14 +102,13 @@ document.addEventListener('keydown',(e)=>{
         console.log(char);
         //atualizar palavra se a tecla for espaço, avançar indx e zerar o char e aumentar a pontuação e marcar como correta a palra anterior
         if(pressedKey === ' ' || pressedKey === 32){
-            if (IncorrectChar(currentWordIndex)) {
-                return;
-            };
             e.preventDefault();
             console.log(currentCharIndex);
             console.log(currentWordTarget);
-            
             if(currentCharIndex === currentWordTarget.length){
+                if (IncorrectChar(currentWordIndex)) {
+                    return;
+                };
                 const wordCorrected  = document.getElementById(`word-${currentWordIndex}`);
                 wordCorrected.classList.add('correct');
 
@@ -119,7 +118,7 @@ document.addEventListener('keydown',(e)=>{
                 score++
                 scoreSpan.textContent = score;
                 //mover cursor
-                if(currentWordIndex <= word.length){
+                if(currentWordIndex <= words.length){
                     updateCursor(currentWordIndex,0);
                 }else{
                     remainingTime = 0; //encerra por ter finalizado o arr de palavras
@@ -131,9 +130,6 @@ document.addEventListener('keydown',(e)=>{
         //correção ou seja backspace
         if(pressedKey === 'Backspace'){
             if(currentCharIndex > 0){
-                if(lastChar.classList.contains('correct')){
-                    return;
-                }
                 currentCharIndex--;
                 const charToFix = document.getElementById(`char-${currentWordIndex}-${currentCharIndex}`);
                 charToFix.classList.remove('correct','error', 'incorrect');

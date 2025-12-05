@@ -8,7 +8,7 @@
     background-color: yellow; /* Palavra que o usuário deve digitar */
 }
 .correct{
-    color: green; /* Palavra que foi acertada */
+    color: rgb(11, 211, 11); /* Palavra que foi acertada */
 }
 .error{
     /* border-color: red;  */

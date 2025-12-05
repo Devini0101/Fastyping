@@ -1,8 +1,8 @@
 body{
-    background-color: rgb(71, 68, 68);
+    background-color: rgb(5, 118, 163);
 }
 .side-nav{
-    background-color: rgb(102, 102, 105);
+    background-color: rgb(96, 178, 255);
     float: left;
     display: flex;
     flex-direction: column;
@@ -15,7 +15,7 @@ body{
     margin-top: 5vh;
     padding-left: 1vw;
     text-decoration: none;
-    color: black;
+    color: rgb(68, 210, 253);
     width: 4vw;
     height: 6vh;
     display: flex;
@@ -63,4 +63,8 @@ body{
 .light-text{
     color: white;
     font-size: large;
+}
+
+span {
+    font-family: monospace;
 }
