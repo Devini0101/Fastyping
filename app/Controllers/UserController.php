@@ -41,20 +41,6 @@ class UserController{
             }
         }
     }
-
-    public function RankUsers(){
-        $user = new User();
-        $name = $_GET['username'] ?? null;
-        $id = $_GET['id'] ?? null; 
-        if ($id == null && $name == null){
-            $data = $user->FetchAll();
-        } else{
-            $sanitezedName = htmlspecialchars(strip_tags($name), ENT_QUOTES, 'UTF-8');
-            $data = $user->findByUsername($_GET['username']);
-        }
-        include __DIR__ . '/../Views/ranking/index.php';
-
-    }
     
 }
 ?>

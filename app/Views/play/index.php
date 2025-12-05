@@ -40,7 +40,7 @@ $user = $_SESSION['user'];
         </div>
 
         <div class="form-div">
-            <form method="POST" action="http://localhost/app/Controllers/GameController.php?a=play" class="form">
+            <form method="POST" action="http://fastyping.com/app/Controllers/GameController.php?a=play" class="form">
                 <button type="submit" class="playBtn">Jogar</button>
             </form>
         </div>

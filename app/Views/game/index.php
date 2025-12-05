@@ -20,7 +20,7 @@ $selectWordsjson = json_encode($selectWords);
 </head>
 <body>
     <navbar class="side-nav">
-       <a href="http://fastyping.com/app/Views/home" class="nav-item"><img class="img" style="transform:scale(1.6);" src="/public/img/navbar/homesecondary.png" alt="Home" srcset=""></a>
+        <a href="http://fastyping.com/app/Views/home" class="nav-item"><img class="img" style="transform:scale(1.6);" src="/public/img/navbar/homesecondary.png" alt="Home" srcset=""></a>
         <a href="http://fastyping.com/app/Views/play" class="nav-item actual-page"><img class="img" src="/public/img/navbar/play.png" alt="Play" srcset=""></a>
         <a href="#" class="nav-item"><img class="img" src="/public/img/navbar/global.png" alt="Global" srcset=""></a>
         <?php
