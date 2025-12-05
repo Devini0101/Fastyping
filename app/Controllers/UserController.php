@@ -1,6 +1,12 @@
 <?php
 require_once __DIR__ . "/../Models/User.php";
 
+$action = $_GET['a'] ?? null;
+$controller = new userController;
+
+if($_SERVER['REQUEST_METHOD'] === 'GET' && $action == "RankUsers"){
+    $controller->RankUsers();
+}
 class UserController{
 
     public function __construct() {
@@ -33,6 +39,12 @@ class UserController{
             }
         }
     }
-    
+
+    public function RankUsers(){
+        $user = new User();
+        $data = $user->FetchAll();
+        include __DIR__ . '/../Views/ranking/index.php';
+
+    }
 }
 ?>
