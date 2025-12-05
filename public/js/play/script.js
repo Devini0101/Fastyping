@@ -21,7 +21,7 @@ function renderWords() {
     let ind = 0;
     wordGame = [];
     wordsGame.length = 0;
-    for (let index = 0; index < 8; index++) {
+    for (let index = 0; index < 5; index++) {
 
         let span = document.createElement('span');
         span.id = `word-${index}`;
@@ -72,7 +72,9 @@ function updateTimer(){
         remainingTime--;
         timerSpan.textContent = remainingTime;
     }else{
-        alert(`Fim de jogo, sua pontuação foi de ${score}`);
+        document.getElementById('concluedGame').style.display = block;
+        document.getElementById('userscore').value = score;
+        // window.location.href = 'https://fastyping.com/app/Views/game/endgame';
     }
 }
 

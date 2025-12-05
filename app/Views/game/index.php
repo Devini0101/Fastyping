@@ -50,6 +50,11 @@ $selectWordsjson = json_encode($selectWords);
         </div>
     </div>
     <script src="/public/js/play/script.js"></script>
-
+    <div id="concluedGame">
+    <form action="/app/Controllers/UserController.php?a=storeScore" method="POST">
+            <input type="hidden" id="userscore" name="points">
+            <button type="submit">Concluir jogo</button>
+    </form>
+    </div>
 </body>
 </html>
