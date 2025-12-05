@@ -138,7 +138,6 @@ class GuildController{
         $guild->removeUser($guild_id,$user_id);
         $_SESSION['user']['guild'] = NULL;
         $_SESSION['user']['guild_score'] = NULL;
-
         header('Location: /app/Controllers/GuildController.php?guild_name=&guild_id=');
         exit;
     }
