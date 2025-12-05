@@ -19,13 +19,13 @@ $user = $_SESSION['user'];
         <a href="#" class="nav-item"><img class="img" src="/public/img/navbar/global.png" alt="Global" srcset=""></a>
         <?php
             if($user['guild'] !== NULL){
-                echo '<a href="http://fastyping.com/app/Controllers/GuildController.php?a=home&guild_id='. $user['guild'] .'" class="nav-item"  actual-page"><img class="img" src="/public/img/navbar/guild.png" alt="Guild" srcset=""></a>';
+                echo '<a href="http://fastyping.com/app/Controllers/GuildController.php?a=home&guild_id='. $user['guild'] .'" class="nav-item"><img class="img" src="/public/img/navbar/guild.png" alt="Guild" srcset=""></a>';
             }
             else{
-                echo '<a href="http://fastyping.com/app/Controllers/GuildController.php?guild_name=&guild_id=" class="nav-item  actual-page"><img class="img" src="/public/img/navbar/guild.png" alt="Guild" srcset=""></a>';
+                echo '<a href="http://fastyping.com/app/Controllers/GuildController.php?guild_name=&guild_id=" class="nav-item"><img class="img" src="/public/img/navbar/guild.png" alt="Guild" srcset=""></a>';
             }
         ?>
-        <a href="#" class="nav-item"><img class="img" src="/public/img/navbar/config.png" alt="Config" srcset=""></a>
+        <a href="http://fastyping.com/app/Views/config" class="nav-item"><img class="img" src="/public/img/navbar/config.png" alt="Config" srcset=""></a>
         <a href="/app/Controllers/LoginController.php?a=logout" class="nav-item"><img class="img" src="/public/img/navbar/logout.png" alt="Logout" srcset=""></a>
     </navbar>
 

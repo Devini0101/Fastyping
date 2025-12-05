@@ -149,8 +149,6 @@ class GuildController{
         $guild_info = $guild->search(intval($guildToSearch));
         $guild_members = $guild->fetchGuildUsers(intval($guild_info[0]['id']));
         $date = date('d/m/Y',strtotime($guild_info[0]['created_at']));
-
-        $hello = 'tafunfandoaq';
         include __DIR__ . '/../Views/guild/guild-home/index.php';
         exit();
     }

@@ -32,6 +32,7 @@ class LoginController{
 
          $_SESSION['user'] = [
             'id' => $user['id'],
+            'password' => $user['password'],
             'username' => $user['username'],
             'guild' => $user['guild'] ?? null,
             'guild_score' => $user['guild_score'] ?? 0,
