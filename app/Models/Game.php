@@ -27,5 +27,9 @@ class Game{
 
         return $selectedWords;
     }
+
+    public function update(){
+        
+    }
 }
 ?>
