@@ -6,8 +6,10 @@ $conn = Database::getConnection();
 $sql = "CREATE TABLE IF NOT EXISTS guild (
     id INT AUTO_INCREMENT PRIMARY KEY,
     guild_name VARCHAR(50) NOT NULL,
-    score FLOAT DEFAULT 0,
-    password VARCHAR(255) NOT NULL,
+    score integer DEFAULT 0,
+    password VARCHAR(255),
+    public BOOLEAN DEFAULT TRUE,
+    guild_members integer DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );";
 

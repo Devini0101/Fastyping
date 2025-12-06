@@ -28,11 +28,30 @@ class User{
         return $stmt->get_result()->fetch_assoc();
     }
 
-    public function RegisterPoints($username, $points) {
+public function RegisterPoints($username, $points) {
         $stmt = $this->conn->prepare("UPDATE users SET score = score + ? WHERE username = ?");
         $stmt-> bind_param("is", $points, $username);
         return $stmt->execute();
     }   
 
+    public function updateUserGuild($guild_id,$id){
+        $stmt = $this->conn->prepare('UPDATE users SET guild_id = ? WHERE id = ?');
+        $stmt->bind_param("ss",$guild_id,$id);
+        return $stmt->execute();
+    }
+
+    public function FetchAll(){
+        $query = "SELECT * from users ORDER BY score DESC";
+
+        $stmt = $this->conn->prepare($query);
+        if ($stmt->execute()){
+            $result = $stmt->get_result();
+            if ($result->num_rows > 0) {
+                return $result->Fetch_all(MYSQLI_ASSOC);
+            }
+        }else{
+        return [];
+        }
+    }
 
 }

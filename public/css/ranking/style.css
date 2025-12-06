@@ -1,0 +1,180 @@
+:root {
+    --primary-color: rgb(69,35,194); 
+    --secondary-color: #5d82be;
+    --accent-color: #4CAF50; 
+    --bg-light: #f4f6f9; 
+    --bg-white: #ffffff;
+    --text-dark: #333333;
+    --shadow-light: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding-left: 7vw; 
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    min-height: 100vh;
+}
+
+h1 {
+    margin: 20px 20px 10px 20px;
+    color: var(--primary-color);
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.side-nav{
+    background-color: rgb(102, 102, 105);
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    width: 5vw; 
+    height: 100vh;
+    gap: 1vh;
+    padding-top: 1vh;
+}
+
+.nav-item{
+    margin-top: 5vh;
+    padding-left: 1vw;
+    text-decoration: none;
+    color: black;
+    width: 4vw;
+    height: 6vh;
+    display: flex;
+    transition: ease-in 0.3s;
+}
+
+.nav-item:hover{
+    background-color: rgb(69, 35, 194);
+}
+
+.actual-page{
+    background-color: rgb(82, 43, 223);
+}
+
+.img{
+    margin-top: 0.5vh;
+    margin-left: 0.5vw;
+    width: 2vw;
+    height: 2vw;
+}
+
+/* -----------------------------------
+ * SEARCH BAR (Barra de Busca)
+ * ----------------------------------- */
+
+.search-bar {
+    background-color: var(--bg-white);
+    padding: 20px;
+    margin: 20px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-light);
+}
+
+.search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end; /* Alinha os inputs e o botão na base */
+    gap: 20px;
+}
+
+.search div {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+}
+
+.form-input {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    min-width: 180px;
+    transition: border-color 0.3s;
+}
+
+.form-input:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+button[type="submit"] {
+    padding: 10px 20px;
+    background-color: var(--accent-color);
+    color: white;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+button[type="submit"]:hover {
+    background-color: #388e3c;
+}
+
+button[type="submit"]:active {
+    transform: scale(0.98);
+}
+
+/* -----------------------------------
+ * RANKING TABLE
+ * ----------------------------------- */
+
+.ranking-section {
+    margin: 20px;
+}
+
+.table-container {
+    width: 100%;
+    border-collapse: separate; /* Permite border-radius no contêiner */
+    border-spacing: 0;
+    box-shadow: var(--shadow-light);
+    background-color: var(--bg-white);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.table-header {
+    background-color: var(--primary-color);
+    color: white;
+    text-align: left;
+}
+
+.table-header th {
+    padding: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+/* Estilo para a linha do usuário logado */
+.table-row.current-user {
+    background-color: #e3f2fd !important; /* Azul bem claro */
+    font-weight: 600;
+    border: 2px solid var(--secondary-color);
+}
+
+
+.table-body .table-row:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.table-body .table-row:hover {
+    background-color: #e8e8e8;
+    cursor: pointer;
+}
+
+.table-cell {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+/* Ajuste de largura para colunas */
+.table-cell:first-child { width: 5%; text-align: center; } /* Rank */
+.table-cell:nth-child(2) { width: 10%; } /* ID */
+.table-cell:last-child { font-weight: 700; color: var(--primary-color); } /* Score */
