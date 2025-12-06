@@ -33,17 +33,20 @@ body{
 .input:focus , .valid {
     border-color: #4CAF50;
 }
+
 .tooltip{
     display: none;
     background-color: rgb(248, 179, 179);
     color: red;
-    font-size: 15px;
-    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 12px;
+    text-align: center;
+    font-family: monospace;
     word-break:normal;
     width: 15vw;
-    border-radius: 2px;
-    padding: 4px;
-    border: 1px solid rgb(224, 22, 22);
+    border-radius: 5px;
+    padding: 5px;
+    border: 0px solid rgb(224, 22, 22);
+
 }
 .input.invalid {
     border-color: red;
@@ -88,6 +91,10 @@ body{
     border-width: 0px;
     padding: 5px 15px;
     margin: 20px 0px 30px 0px;
+<<<<<<< HEAD
+=======
+    font-family: monospace;
+>>>>>>> 33a4bf3e53049e14662229732ff7087391afc678
 }
 #submitBtn:hover{
     cursor: pointer;

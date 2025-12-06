@@ -6,7 +6,7 @@ class Game{
 
     //colocar qtde para carregar de palavras em um jogo
     //function vai retornar um array de palavras
-    public function loadRandomWords(int $count = 10):array{
+    public function loadRandomWords(int $count = 400):array{
 
         $words = file(
             $this->wordFilePath,FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
@@ -16,6 +16,7 @@ class Game{
         }
 
         $selectedWords = [];
+        
 
         $totalAvaliable = count($words);
 
@@ -25,6 +26,10 @@ class Game{
         }
 
         return $selectedWords;
+    }
+
+    public function update(){
+        
     }
 }
 ?>

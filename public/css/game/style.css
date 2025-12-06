@@ -1,3 +1,5 @@
+/* @import "tailwindcss"; */
+
 #display{
     display: flex;
     gap: 10px;
@@ -6,11 +8,16 @@
     background-color: yellow; /* Palavra que o usuário deve digitar */
 }
 .correct{
-    color: green; /* Palavra que foi acertada */
+    color: rgb(11, 211, 11); /* Palavra que foi acertada */
 }
 .error{
+<<<<<<< HEAD
     border-color: red;
     color: red; /* Borda vermelha se o caractere estiver errado */
+=======
+    /* border-color: red;  */
+    color: red;/* Borda vermelha se o caractere estiver errado */
+>>>>>>> 33a4bf3e53049e14662229732ff7087391afc678
 }
 .cursor {
     border-left: 2px solid black; /* Simula o cursor piscando */
@@ -22,7 +29,14 @@
     border-right: none;
     border-left: 2px solid black;
 }
+<<<<<<< HEAD
 
 span {
     font-family: monospace;
 }
+=======
+/* 
+#concluedGame {
+    display: none
+} */
+>>>>>>> 33a4bf3e53049e14662229732ff7087391afc678

@@ -1,4 +1,4 @@
-const totalTimer = 1000;
+const totalTimer = 60;
 let words = JSON.parse(document.getElementById('palavras-data').textContent);
 let remainingTime = totalTimer;
 let score = 0;
@@ -10,34 +10,52 @@ let playing = false;
 let displayDiv = document.getElementById('display');
 let timerSpan = document.getElementById('timer');
 const scoreSpan = document.getElementById('score');
-
+let wordsGame = [];
 function startGame(){
     renderWords();
     setInterval(updateTimer,1000);
 }
 //itera sobre cada indice do array q vem do controller criando um span com a palavra e seu devido indice
-function renderWords(){
+function renderWords() {
     displayDiv.innerHTML = '';
+    let ind = 0;
+    wordGame = [];
+    wordsGame.length = 0;
+    for (let index = 0; index < 5; index++) {
 
-    words.forEach((word,index) => {
         let span = document.createElement('span');
         span.id = `word-${index}`;
         span.classList.add('light-text');
-        //span para cada char dentro da palavra
-        word.split('').forEach((char, indexC) => {
+
+        ind = Math.floor(Math.random() * words.length);
+
+        wordsGame.push(words[ind])
+
+        // montar cada char
+        words[ind].split('').forEach((char, indexC) => {
+        
             const charSpan = document.createElement('span');
             charSpan.textContent = char;
             charSpan.id = `char-${index}-${indexC}`;
+            console.log(charSpan.id);
             span.appendChild(charSpan);
         });
 
-        if(index === currentWordIndex){
+        console.log(words[ind]);
+        //definir palavra atual
+        if (index === currentWordIndex) {
             span.classList.add('currentWord');
         }
+
+        // adicionar palavra no display
         displayDiv.appendChild(span);
-    });
-    updateCursor(0,0); //mostra onde o usuário está na palavra, no caso inicia em 0
+    }
+            console.log(wordsGame);
+
+    // inicializa cursor
+    updateCursor(currentWordIndex, currentCharIndex);
 }
+
 
 function updateCursor(currentWordIndex,currentCharIndex){
     document.querySelectorAll('.cursor').forEach(el => el.classList.remove('cursor')); //remove ao mudar de posição para só tenha 1
@@ -54,10 +72,24 @@ function updateTimer(){
         remainingTime--;
         timerSpan.textContent = remainingTime;
     }else{
-        alert(`Fim de jogo, sua pontuação foi de ${score}`);
+        document.getElementById('concluedGame').style.display = block;
+        document.getElementById('userscore').value = score;
+        // window.location.href = 'https://fastyping.com/app/Views/game/endgame';
     }
 }
 
+function IncorrectChar(wordIndex) {
+    const wordLength = wordsGame[wordIndex].length;
+
+    for (let i = 0; i < wordLength; i++) {
+        const charElement = document.getElementById(`char-${wordIndex}-${i}`);
+
+        if (charElement && charElement.classList.contains('error')) {
+            return true;
+        }
+    }
+    return false;
+}
 /* Função de leitura via keydown por caracter */
 document.addEventListener('keydown',(e)=>{
     if(remainingTime<=0) return;
@@ -67,9 +99,10 @@ document.addEventListener('keydown',(e)=>{
     }
 
     const pressedKey = e.key;
-    const currentWordTarget = words[currentWordIndex];
+    const currentWordTarget = wordsGame[currentWordIndex];
     const currentCharTarget = currentWordTarget[currentCharIndex];
     const char = document.getElementById(`char-${currentWordIndex}-${currentCharIndex}`);
+    const lastChar = document.getElementById(`char-${currentWordIndex}-${currentCharIndex-1}`)
 
     const excludedKeys = [
         'Shift', 'Control', 'Alt', 'Meta', 'CapsLock',
@@ -88,11 +121,14 @@ document.addEventListener('keydown',(e)=>{
         console.log(currentCharTarget);
         console.log(char);
         //atualizar palavra se a tecla for espaço, avançar indx e zerar o char e aumentar a pontuação e marcar como correta a palra anterior
-        if(pressedKey === ' ' || pressedKey === 32){
+        if(pressedKey === ' ' || pressedKey.code === 32){
             e.preventDefault();
             console.log(currentCharIndex);
             console.log(currentWordTarget);
             if(currentCharIndex === currentWordTarget.length){
+                if (IncorrectChar(currentWordIndex)) {
+                    return;
+                };
                 const wordCorrected  = document.getElementById(`word-${currentWordIndex}`);
                 wordCorrected.classList.add('correct');
 
@@ -102,10 +138,12 @@ document.addEventListener('keydown',(e)=>{
                 score++
                 scoreSpan.textContent = score;
                 //mover cursor
-                if(currentWordIndex <= word.length){
+                if(currentWordIndex < wordsGame.length){
                     updateCursor(currentWordIndex,0);
                 }else{
-                    remainingTime = 0; //encerra por ter finalizado o arr de palavras
+                    renderWords();
+                    currentWordIndex = 0;
+     //encerra por ter finalizado o arr de palavras
                 }
             }
             return;
@@ -115,10 +153,14 @@ document.addEventListener('keydown',(e)=>{
         if(pressedKey === 'Backspace'){
             if(currentCharIndex > 0){
                 currentCharIndex--;
-
                 const charToFix = document.getElementById(`char-${currentWordIndex}-${currentCharIndex}`);
+<<<<<<< HEAD
                 charToFix.classList.remove('correct','error');
                 updateCursor($currentWordIndex, currentCharIndex);
+=======
+                charToFix.classList.remove('correct','error', 'incorrect');
+                updateCursor(currentWordIndex, currentCharIndex);
+>>>>>>> 33a4bf3e53049e14662229732ff7087391afc678
             }
             return;
         }
@@ -127,18 +169,29 @@ document.addEventListener('keydown',(e)=>{
         if(currentCharIndex < currentWordTarget.length ){
 
             if(pressedKey === currentCharTarget){
+<<<<<<< HEAD
+=======
+                console.log(pressedKey);
+                console.log(currentCharTarget);
+>>>>>>> 33a4bf3e53049e14662229732ff7087391afc678
                 char.classList.remove('error')
                 char.classList.add('correct');
             }else{
                 char.classList.remove('correct');
                 char.classList.add('error');
             }
-            console.log('entrou na verificação');
             currentCharIndex++;
-            console.log(currentCharIndex);
             updateCursor(currentWordIndex,currentCharIndex);
-            console.log(updateCursor(currentWordIndex,currentCharIndex));
         }
+
+        
+            // else {
+            //     renderWords();
+            //     currentCharIndex = 0;
+            //     currentCharTarget = 0;
+            //     currentWordIndex = 0;
+            //     currentWordTarget = 0;
+            // }
 });
 
 startGame();

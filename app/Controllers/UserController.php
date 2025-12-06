@@ -1,8 +1,10 @@
 <?php
 require_once __DIR__ . "/../Models/User.php";
-
+$action = $_GET['a'] ?? null;
+$controller = new UserController;
+if($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'storeScore'){
+$controller->storeScore();}
 class UserController{
-
     public function __construct() {
         // Cria uma instância do Model que o controller vai manipular
         $userModel = new User();
@@ -33,6 +35,18 @@ class UserController{
             }
         }
     }
-    
+   public function storeScore(){
+        $user = new User();
+        $username = $_SESSION['user'];
+        $points = $_POST['points'];
+        $user->RegisterPoints($username,$points);
+        header("Location: /app/Views/home/");
+    }
+    public function RankUsers(){
+        $user = new User();
+        $data = $user->FetchAll();
+        include __DIR__ . '/../Views/ranking/index.php';
+
+    }
 }
 ?>

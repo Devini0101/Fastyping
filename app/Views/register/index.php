@@ -10,6 +10,10 @@
     <link rel="stylesheet" href="/public/css/register/style.css">
 </head>
 <body>
+<<<<<<< HEAD
+=======
+    
+>>>>>>> 33a4bf3e53049e14662229732ff7087391afc678
     <div class="conteiner">
         <h1>Cadastro</h1>
         <form method="POST" novalidate action="/app/Controllers/RegisterController.php" id="form">
@@ -21,11 +25,11 @@
                 unset($_SESSION['error']);
             } ?>
             <span class="tooltip" id="tooltip">
-                Preencha os campos corretamente para podermos continuar !!
+                Preencha os campos corretamente para continuar!!
             </span>
 
             <div class="div-form">
-                <label for="username" class="label">Entre com seu usuario:</label>
+                <label for="username" class="label">Entre com seu usuário:</label>
                 <input type="text" name="username" id="username" placeholder="Usuário" min="4" max="12"  class="input" required>
             </div>
 

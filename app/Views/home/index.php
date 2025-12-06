@@ -13,19 +13,24 @@ $user = $_SESSION['user'];
     <title>Home</title>
 </head>
 <body>
-    <navbar class="side-nav">
-        <a href="http://fastyping.com/app/Views/home" class="nav-item actual-page"><img class="img" style="transform:scale(1.6);" src="/public/img/navbar/homesecondary.png" alt="Home" srcset=""></a>
-        <a href="http://fastyping.com/app/Views/play" class="nav-item"><img class="img" src="/public/img/navbar/play.png" alt="Play" srcset=""></a>
-        <a href="#" class="nav-item"><img class="img" src="/public/img/navbar/global.png" alt="Global" srcset=""></a>
-        <a href="http://fastyping.com/app/Controllers/GuildController.php?guild_name=&guild_id=" class="nav-item"><img class="img" src="/public/img/navbar/guild.png" alt="Guild" srcset=""></a>
-        <a href="#" class="nav-item"><img class="img" src="/public/img/navbar/config.png" alt="Config" srcset=""></a>
-        <a href="/app/Controllers/LoginController.php?a=logout" class="nav-item"><img class="img" src="/public/img/navbar/logout.png" alt="Logout" srcset=""></a>
-    </navbar>
-
-    <h3>Seja bem vindo novamente <?= htmlspecialchars($user['username']) ?></h3>
-
-    <p>Score Global: <strong><?= htmlspecialchars($user['global_score']) ?></strong></p>
-  <p>Score na Guilda: <strong><?= htmlspecialchars($user['guild_score']) ?></strong></p>
-
+    <div class="screen">
+    
+        <navbar class="side-nav">
+            <a href="http://fastyping.com/app/Views/home" class="nav-item actual-page"><img class="img" style="transform:scale(1.6);" src="/public/img/navbar/homesecondary.png" alt="Home" srcset=""></a>
+            <a href="http://fastyping.com/app/Views/play" class="nav-item"><img class="img" src="/public/img/navbar/play.png" alt="Play" srcset=""></a>
+            <a href="#" class="nav-item"><img class="img" src="/public/img/navbar/global.png" alt="Global" srcset=""></a>
+            <a href="http://fastyping.com/app/Controllers/GuildController.php?guild_name=&guild_id=" class="nav-item"><img class="img" src="/public/img/navbar/guild.png" alt="Guild" srcset=""></a>
+            <a href="#" class="nav-item"><img class="img" src="/public/img/navbar/config.png" alt="Config" srcset=""></a>
+            <a href="/app/Controllers/LoginController.php?a=logout" class="nav-item"><img class="img" src="/public/img/navbar/logout.png" alt="Logout" srcset=""></a>
+        </navbar>
+    <div class="content">   
+    <div class="user">
+        <h3>Seja bem vindo novamente, </h3>
+        <h2><?= htmlspecialchars($user['username']) ?></h2>
+        <p>Score Global: <strong><?= htmlspecialchars($user['global_score']) ?></strong></p>
+        <p>Score na Guilda: <strong><?= htmlspecialchars($user['guild_score']) ?></strong></p>
+    </div>
+    </div>
+    </div>
 </body>
 </html>

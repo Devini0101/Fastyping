@@ -2,7 +2,7 @@ body{
     background-color: rgb(5, 118, 163);
 }
 .side-nav{
-    background-color: rgb(102, 102, 105);
+    background-color: rgb(96, 178, 255);
     float: left;
     display: flex;
     flex-direction: column;
@@ -15,7 +15,7 @@ body{
     margin-top: 5vh;
     padding-left: 1vw;
     text-decoration: none;
-    color: black;
+    color: rgb(68, 210, 253);
     width: 4vw;
     height: 6vh;
     display: flex;
@@ -41,6 +41,7 @@ body{
     justify-content: center;
     align-items: center;
     gap: 5vw;
+
 }
 .rules{
     display: flex;
@@ -51,7 +52,7 @@ body{
 .playBtn{
     width: 10vw;
     height: 6vh;
-    background-color: rgb(255, 168, 7);
+    background-color:  rgb(5, 118, 163);
     border-radius: 10px;
     transition: ease-in-out 0.4s;
 }
@@ -67,4 +68,44 @@ body{
 
 span {
     font-family: monospace;
+<<<<<<< HEAD
 }
+=======
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+
+
+}
+
+.screen {
+    display: flex;
+    flex-direction: row;
+}
+
+/* .user {
+    background-color: rgb(255, 255, 255);
+    padding: 30px 70px;
+    border-radius: 30px;
+    font-family: monospace;
+    display: flex;
+    flex-direction: column;
+    gap: 10px
+} */
+
+h2 {
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+/* .conteiner {
+    background-color: white;
+
+} */
+>>>>>>> 33a4bf3e53049e14662229732ff7087391afc678

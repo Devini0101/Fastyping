@@ -1,3 +1,6 @@
+body{
+    background-color: rgb(71, 71, 75);
+}
 .side-nav{
     background-color: rgb(102, 102, 105);
     float: left;
@@ -80,7 +83,7 @@
     align-items: center;
     z-index: 1000;
     width: 90vw;
-    height: 70vh;
+    height: 90vh;
 }
 .create_form,.form-item{
     display: flex;
@@ -98,11 +101,144 @@
     border-radius: 10px;
 }
 .active{
-    display: flex;
+    display: flex !important;
 }
 .inactive{
-    display: none;
+    display: none !important;
 }
 .submitbtn{
     margin-top: 20px;
+}
+.table-container{
+    width: 100vw;
+    height: 80vh;
+    background-color: rgb(100, 100, 100);
+    display: flex;
+    align-items: flex-start;
+    margin-top: 2vh;
+    padding-top: 1vh;
+    border-radius: 5px;
+    justify-content: center;
+}
+.main-container{
+    display: flex;
+    align-items: center;
+}
+.table{
+    width: 85vw;
+    height: 70vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 8px;
+    padding-top: 1vh;
+    margin-top: 1vh;
+    gap: 2vh;
+    background-color: #828181;
+    padding-right:20vw ;
+}
+.table-head{
+    display: flex;
+    align-items:flex-start;
+    justify-content:flex-start;
+    width: 58vw;
+}
+.table-header{
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+    gap: 9.5vw;
+}
+.table-body{
+    width: 60vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-left: 1vw;
+}
+.table-row{
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10vw;
+    width: 81vw;
+    height: 2.5vh;
+    border-radius: 3px;
+    padding-left: 0.5rem;
+    background-color: rgb(95, 89, 89);
+    border: 1px solid rgb(157, 152, 152);
+    margin-bottom: 1vh;
+    transition: ease-in 0.2s;
+}
+.table-row:hover{
+    transform: scale(102%);
+}
+.table-cell{
+    max-width: 3vw;
+    overflow: visible;
+    margin-right: 11px;
+    white-space: nowrap;
+}
+.white-font{
+    color: #FFF;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    text-decoration: none;
+}
+.show-guild:hover{
+    color: rgb(68, 57, 217);
+    transform: scale(1.2);
+}
+.btn{
+    width: 4vw;
+    height: 2.5vh;
+    color: white;
+    background-color: transparent;
+    border: none;
+}
+.btn:hover{
+    cursor: pointer;
+    border: 1px solid white;
+}
+.guild-home:hover{
+    background-color: transparent !important;
+    transform: scale(1.4);
+}
+.join-guild-modal{
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    height:200px;
+    width:200px;
+    position: absolute;
+    left: 45vw;
+    top: 30vh;
+    border-radius: 8px;
+    background-color:rgb(56, 44, 148);
+}
+.join-password-fields{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    margin-bottom: 2vh;
+}
+.btn-form{
+    background-color: transparent;
+    border: 1px solid white;
+    color: white;
+    transition: ease-in 0.2s;
+    margin-right: 10px;
+}
+.btn-form:hover{
+    transform: scale(105%);
+}
+
+.error-div{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 90vw;
+    height: 5vh;
+    color: red !important;
 }
