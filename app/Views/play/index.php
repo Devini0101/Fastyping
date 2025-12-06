@@ -13,6 +13,7 @@ $user = $_SESSION['user'];
     <title>Game</title>
 </head>
 <body>
+    
     <navbar class="side-nav">
         <a href="http://fastyping.com/app/Views/home" class="nav-item"><img class="img" style="transform:scale(1.6);" src="/public/img/navbar/homesecondary.png" alt="Home" srcset=""></a>
         <a href="http://fastyping.com/app/Views/play" class="nav-item actual-page"><img class="img" src="/public/img/navbar/play.png" alt="Play" srcset=""></a>
@@ -28,7 +29,7 @@ $user = $_SESSION['user'];
         <a href="http://fastyping.com/app/Views/config" class="nav-item"><img class="img" src="/public/img/navbar/config.png" alt="Config" srcset=""></a>
         <a href="/app/Controllers/LoginController.php?a=logout" class="nav-item"><img class="img" src="/public/img/navbar/logout.png" alt="Logout" srcset=""></a>
     </navbar>
-
+    <div class="conteiner">
     <div class="container">
         <h1 class="light-text">Deseja Iniciar o jogo?</h1>
 
@@ -44,6 +45,7 @@ $user = $_SESSION['user'];
                 <button type="submit" class="playBtn">Jogar</button>
             </form>
         </div>
+    </div>
     </div>
 </body>
 <script src="/public/js/play/script.js"></script>
