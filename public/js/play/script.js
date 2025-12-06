@@ -72,8 +72,10 @@ function updateTimer(){
         remainingTime--;
         timerSpan.textContent = remainingTime;
     }else{
-        document.getElementById('concluedGame').style.display = block;
-        document.getElementById('userscore').value = score;
+        document.getElementById('concluedGame').style.display = 'block';
+        console.log(score);
+        userscore = document.getElementById('userscore').value = score;
+        console.log(userscore);
         // window.location.href = 'https://fastyping.com/app/Views/game/endgame';
     }
 }
