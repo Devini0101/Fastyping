@@ -28,19 +28,12 @@ class User{
         return $stmt->get_result()->fetch_assoc();
     }
 
-<<<<<<< HEAD
-    public function RegisterPoints($username, $pontos) {
-        $stmt = $this->conn->prepare("UPDATE TABLE USERS SET score = score +  ? WHERE username = ?");
-=======
 public function RegisterPoints($username, $points) {
         $stmt = $this->conn->prepare("UPDATE users SET score = score + ? WHERE username = ?");
->>>>>>> 33a4bf3e53049e14662229732ff7087391afc678
         $stmt-> bind_param("is", $points, $username);
         return $stmt->execute();
     }   
 
-<<<<<<< HEAD
-=======
     public function updateUserGuild($guild_id,$id){
         $stmt = $this->conn->prepare('UPDATE users SET guild_id = ? WHERE id = ?');
         $stmt->bind_param("ss",$guild_id,$id);
@@ -61,5 +54,4 @@ public function RegisterPoints($username, $points) {
         }
     }
 
->>>>>>> 33a4bf3e53049e14662229732ff7087391afc678
 }
