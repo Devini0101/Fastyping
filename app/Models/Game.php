@@ -16,8 +16,6 @@ class Game{
         }
 
         $selectedWords = [];
-        
-
         $totalAvaliable = count($words);
 
         for($i = 0;$i < $count; $i++){

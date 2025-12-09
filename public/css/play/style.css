@@ -52,7 +52,7 @@ body{
 .playBtn{
     width: 10vw;
     height: 6vh;
-    background-color:  rgb(5, 118, 163);
+    background-color:  rgb(207, 205, 205);
     border-radius: 10px;
     transition: ease-in-out 0.4s;
 }

@@ -154,13 +154,8 @@ document.addEventListener('keydown',(e)=>{
             if(currentCharIndex > 0){
                 currentCharIndex--;
                 const charToFix = document.getElementById(`char-${currentWordIndex}-${currentCharIndex}`);
-<<<<<<< HEAD
                 charToFix.classList.remove('correct','error');
                 updateCursor($currentWordIndex, currentCharIndex);
-=======
-                charToFix.classList.remove('correct','error', 'incorrect');
-                updateCursor(currentWordIndex, currentCharIndex);
->>>>>>> 33a4bf3e53049e14662229732ff7087391afc678
             }
             return;
         }
@@ -169,11 +164,6 @@ document.addEventListener('keydown',(e)=>{
         if(currentCharIndex < currentWordTarget.length ){
 
             if(pressedKey === currentCharTarget){
-<<<<<<< HEAD
-=======
-                console.log(pressedKey);
-                console.log(currentCharTarget);
->>>>>>> 33a4bf3e53049e14662229732ff7087391afc678
                 char.classList.remove('error')
                 char.classList.add('correct');
             }else{

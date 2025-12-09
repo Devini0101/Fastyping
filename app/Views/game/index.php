@@ -3,7 +3,6 @@ require_once __DIR__ . "/../../Controllers/auth.php";
 require_once __DIR__ . '/../../Controllers/GameController.php';
 requireLogin();
 $user = $_SESSION['user'];
-
 $game = new Game();
 $selectWords = $game->loadRandomWords();
 $selectWordsjson = json_encode($selectWords);
@@ -32,9 +31,7 @@ $selectWordsjson = json_encode($selectWords);
         <div class="flex flex-row justify-center items-center w-full">
             <div class="flex flex-row items-center justify-center w-30 p-6">
                 <script id="palavras-data" type="application/json">
-                    <?php
-                        echo $selectWordsjson;
-                    ?>
+                    <?= $selectWordsjson; ?>
                 </script>
                 <div class="container" id="container">
                     <div class="light-text">

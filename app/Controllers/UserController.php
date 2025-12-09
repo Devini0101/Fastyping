@@ -35,13 +35,15 @@ class UserController{
             }
         }
     }
-   public function storeScore(){
+
+    public function storeScore(){
         $user = new User();
-        $username = $_SESSION['user'];
+        $useriD = $_SESSION['user']['id'];
         $points = $_POST['points'];
-        $user->RegisterPoints($username,$points);
+        $user->RegisterPoints($useriD,$points);
         header("Location: /app/Views/home/");
     }
+
     public function RankUsers(){
         $user = new User();
         $data = $user->FetchAll();
