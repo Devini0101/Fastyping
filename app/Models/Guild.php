@@ -25,15 +25,15 @@ class Guild{
     }
 
     public function update($guildId,$newScore){
-        $stmt = $this->conn->prepare("INSERT INTO guild(score) WHERE guild.id = ? VALUES ?;");
-        $stmt->bind_param("ss",$guildId,$newScore);
+        $stmt = $this->conn->prepare("UPDATE guild SET score = score + ? WHERE guild.id = ?");
+        $stmt->bind_param("ss",$newScore,$guildId);
         return $stmt->execute();
     }
 
     public function search($id){
         $stmt = $this->conn->prepare("SELECT * FROM guild WHERE id = ?;");
 
-        $stmt->bind_param("s", $id);
+        $stmt->bind_param("i", $id);
         if ($stmt->execute()){
             $result = $stmt->get_result();
             // Busca todos os resultados como um array associativo

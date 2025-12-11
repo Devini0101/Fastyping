@@ -2,7 +2,6 @@
 require_once __DIR__ . "/../../Controllers/auth.php";
 requireLogin();
 $user = $_SESSION['user'];
-
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -15,24 +14,17 @@ $user = $_SESSION['user'];
     <title>Guild Home</title>
 </head>
 <body>
-    <navbar class="side-nav">
-        <a href="http://fastyping.com/app/Views/home" class="nav-item"><img class="img" style="transform:scale(1.6);" src="/public/img/navbar/homesecondary.png" alt="Home" srcset=""></a>
-        <a href="http://fastyping.com/app/Views/play" class="nav-item"><img class="img" src="/public/img/navbar/play.png" alt="Play" srcset=""></a>
-         <a href="http://fastyping.com/app/Controllers/UserController.php?a=RankUsers" class="nav-item"><img class="img" src="/public/img/navbar/global.png" alt="Global" srcset=""></a>
-        <a href="http://fastyping.com/app/Controllers/GuildController.php?guild_name=&guild_id=" class="nav-item"><img class="img" src="/public/img/navbar/guild.png" alt="Guild" srcset=""></a>
-        <a href="http://fastyping.com/app/Views/config" class="nav-item actual-page"><img class="img" src="/public/img/navbar/config.png" alt="Config" srcset=""></a>
-        <a href="/app/Controllers/LoginController.php?a=logout" class="nav-item"><img class="img" src="/public/img/navbar/logout.png" alt="Logout" srcset=""></a>
-    </navbar>
+    <?php include __DIR__ . '/../layouts/navbar.php'?>
 
     <div class="flex justify-center items-center w-[90vw] h-[97vh] !ml-[6vw] mt-[1vh] bg-gray-500" id="main-container">
             <div class="flex justify-start items-start w-[80vw] h-[80vh] bg-red-300">
-                    <form action="" class="flex justify-between w-[60vw] gap-[2vw]">
+                    <form action="/app/Controllers/UserController.php?a=setPreferences" method="POST" class="flex justify-between w-[60vw] gap-[2vw]">
 
                         <div class="rounded border border-black w-[9vw] h-[3vh] bg-white hover:bg-gray-300">
                             <label for="language">Lingua</label>
                             <select name="language" class="cursor-default hover:cursor-pointer" id="languageSelector">
-                                <option value="english">Inglês</option>
-                                <option value="portuguese" selected>Português</option>
+                                <option value="english" <?php $_SESSION['user']['language'] === "english" ? 'selected' : '' ?> >Inglês</option>
+                                <option value="portuguese" <?php !isset($_SESSION['user']['language']) || ($_SESSION['user']['language'] === "portuguese") ? 'selected' : ''  ?> >Português</option>
                             </select>
                         </div>
 
@@ -45,7 +37,7 @@ $user = $_SESSION['user'];
                             </button>
                         </div>
 
-                        <div class="flex rounded justify-center items-center border border-solid border-black w-[12vw] h-[3vh] bg-white hover:bg-gray-300" id="passwordDiv">
+                        <div class="flex rounded justify-center items-center border-2 border-solid border-black w-[12vw] h-[3vh] bg-white hover:bg-gray-300" id="passwordDiv">
                             <label for="password">Senha:</label>
                             <input disabled type="password" name="password" class="w-[4vw]" id="UsernameChangePassword" value="<?= $user['password'] ?>">
                             <button class="cursor-default hover:cursor-pointer" id="showPassword">
@@ -56,7 +48,17 @@ $user = $_SESSION['user'];
                             </button>
                         </div>
 
-                        <button type="submit"></button>
+                        <div class="rounded border border-black w-[9vw] h-[3vh] bg-white hover:bg-gray-300">
+                            <label for="theme">Tema</label>
+                            <select name="theme" class="cursor-default hover:cursor-pointer" id="themeSelector">
+                                <option value="dark" <?php $_SESSION['user']['theme'] === "dark" ? 'selected' : '' ?> >Escuro</option>
+                                <option value="light" <?php !isset($_SESSION['user']['theme']) || ($_SESSION['user']['theme'] === "light") ? 'selected' : ''  ?> >Claro</option>
+                            </select>
+                        </div>
+
+                        <div class="flex justify-center items-center w-[12vw] h-[3vh] bg-gray-300 border-2 border-solid rounded">
+                            <button class="cursor-default hover:cursor-pointer" type="submit">Salvar Configurações</button>
+                        </div>
                     </form>
 
             </div>

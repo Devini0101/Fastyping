@@ -11,7 +11,8 @@ $sql = "CREATE TABLE IF NOT EXISTS users (
     password VARCHAR(255) NOT NULL,
     guild_id INTEGER,
     score FLOAT DEFAULT 0,
-    guild_score FLOAT DEFAULT 0, 
+    guild_score FLOAT DEFAULT 0,
+    language VARCHAR (25) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );";
 

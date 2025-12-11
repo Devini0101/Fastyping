@@ -10,14 +10,22 @@ class User{
     }
 
     public function create($username,$name,$email,$password){
-        $stmt = $this->conn->prepare("INSERT INTO users (username,name,email,password) VALUES (?, ?, ?, ?)");
-        $stmt->bind_param("ssss", $username,$name,$email,$password);
+        $language = "portuguese";
+        $stmt = $this->conn->prepare("INSERT INTO users (username,name,email,password,language) VALUES (?, ?, ?, ?,?)");
+        $stmt->bind_param("sssss", $username,$name,$email,$password,$language);
         return $stmt->execute();
     }
 
     public function findByUsername($username){
         $stmt = $this->conn->prepare("SELECT * FROM users WHERE username = ?");
         $stmt->bind_param("s",$username);
+        $stmt->execute();
+        return $stmt->get_result()->fetch_assoc();
+    }
+
+    public function findById($Id){
+        $stmt = $this->conn->prepare("SELECT * FROM users WHERE id = ?");
+        $stmt->bind_param("i",$Id);
         $stmt->execute();
         return $stmt->get_result()->fetch_assoc();
     }
@@ -37,6 +45,24 @@ class User{
     public function updateUserGuild($guild_id,$id){
         $stmt = $this->conn->prepare('UPDATE users SET guild_id = ? WHERE id = ?');
         $stmt->bind_param("ss",$guild_id,$id);
+        return $stmt->execute();
+    }
+
+    public function updateUsername($userID,$username){
+        $stmt = $this->conn->prepare('UPDATE users SET username = ? WHERE id = ?');
+        $stmt->bind_param("ss",$username,$userID);
+        return $stmt->execute();
+    }
+
+    public function updateUserLanguage($UserId,$language){
+        $stmt = $this->conn->prepare('UPDATE users SET language = ? WHERE id = ?');
+        $stmt->bind_param("ss",$language,$UserId);
+        return $stmt->execute();
+    }
+
+    public function updatePassword($userID,$password){
+        $stmt = $this->conn->prepare('UPDATE users SET password = ? WHERE id = ?');
+        $stmt->bind_param("ss",$password,$userID);
         return $stmt->execute();
     }
 

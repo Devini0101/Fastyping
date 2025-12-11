@@ -36,7 +36,9 @@ class LoginController{
             'username' => $user['username'],
             'guild' => $user['guild'] ?? null,
             'guild_score' => $user['guild_score'] ?? 0,
-            'global_score' => $user['global_score'] ?? 0
+            'global_score' => $user['score'] ?? 0,
+            'language' => $user['language'] ?? 'portuguese',
+            'theme' => $user['theme'] ?? 'light'
         ];
 
         header("Location: /app/Views/home");

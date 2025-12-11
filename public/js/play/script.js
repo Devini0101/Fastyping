@@ -5,11 +5,15 @@ let score = 0;
 let currentWordIndex = 0;
 let currentCharIndex = 0;
 let playing = false;
-
+let FormPoints;
 //DOM CONTENT
 let displayDiv = document.getElementById('display');
 let timerSpan = document.getElementById('timer');
 const scoreSpan = document.getElementById('score');
+document.addEventListener("DOMContentLoaded", () => {
+    FormPoints = document.getElementById('userscore');    
+    document.getElementById('concluedGame').style.display = "none";
+});
 let wordsGame = [];
 function startGame(){
     renderWords();
@@ -33,7 +37,6 @@ function renderWords() {
 
         // montar cada char
         words[ind].split('').forEach((char, indexC) => {
-        
             const charSpan = document.createElement('span');
             charSpan.textContent = char;
             charSpan.id = `char-${index}-${indexC}`;
@@ -72,9 +75,9 @@ function updateTimer(){
         remainingTime--;
         timerSpan.textContent = remainingTime;
     }else{
-        document.getElementById('concluedGame').style.display = block;
-        document.getElementById('userscore').value = score;
-        // window.location.href = 'https://fastyping.com/app/Views/game/endgame';
+        document.getElementById('concluedGame').style.display = "block";
+        FormPoints.value = score;
+        document.getElementById("formscore").submit();
     }
 }
 

@@ -10,16 +10,14 @@
     <link rel="stylesheet" href="/public/css/register/style.css">
 </head>
 <body>
-<<<<<<< HEAD
-=======
-    
->>>>>>> 33a4bf3e53049e14662229732ff7087391afc678
     <div class="conteiner">
         <h1>Cadastro</h1>
         <form method="POST" novalidate action="/app/Controllers/RegisterController.php" id="form">
             <!-- se tiver erro no form vai ser logado aq -->
             <?php
-            session_start();
+            if(!isset($_SESSION)){
+                session_start();
+            }
                 if (isset($_SESSION['error'])) {
                 echo "<p style='color:red;font-weight:bold;'>{$_SESSION['error']}</p>";
                 unset($_SESSION['error']);

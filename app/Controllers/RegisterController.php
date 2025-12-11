@@ -51,7 +51,9 @@ class RegisterController{
             'password'=> $password,
             'guild_score' => $user['guild_score'] ?? 0,
             'global_score' => $user['global_score'] ?? 0,
-            'guild' => $user['guild'] ?? NULL
+            'guild' => $user['guild'] ?? NULL,
+            'language' => 'portuguese',
+            'theme' => 'light'
         ];
 
             header("Location: /app/Views/home");
